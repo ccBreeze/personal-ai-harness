@@ -1,0 +1,8 @@
+{
+  "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"] },
+  "drawio": { "command": "npx", "args": ["@next-ai-drawio/mcp-server@latest"] },
+  "tencent-docs": { "localOnly": true, "enabled": false },
+  "instabox": { "localOnly": true, "enabled": false },
+  "cloudflare-api": { "localOnly": true, "enabled": false },
+  "jenkins": { "localOnly": true, "enabled": false }
+}

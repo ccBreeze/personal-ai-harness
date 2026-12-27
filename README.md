@@ -1,17 +1,35 @@
-# agent-skills
+# Personal AI Harness
 
-集中维护可跨项目使用的开发技能。当前目录：
+管理跨项目的编码偏好、个人 Skill 和开发工具配置。Codex 和 Antigravity 共用一份 [全局规则](rules/global.md)。本仓库的 [AGENTS.md](AGENTS.md) 只约束 Harness 自身开发。
+
+## 快速开始
+
+在 macOS 或 Linux 下使用 Node.js 22.11+ 和 pnpm 10。从可信的仓库副本运行以下命令。先检查规则、技能及清单，确认预览中的目标路径符合预期。
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run setup --dry-run
+pnpm run setup
+pnpm run doctor --verbose
+```
+
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm run setup` | 检测客户端目录，备份同名入口，建立软链接，补齐缺失的工具配置 |
+| `pnpm run sync` | 同步清单变更，处理 Skill 增删，修复仓库移动后的链接 |
+| `pnpm run doctor` | 只读检查当前环境，列出待处理的变更和依赖差异 |
+| `pnpm run uninstall` | 移除新增入口和受管配置区块，恢复备份 |
+
+写入命令支持 `--dry-run` 和 `--yes`，所有命令支持 `--verbose`。详见 [安装与恢复](docs/installation.md)、[架构](docs/architecture.md)、[路线图](docs/roadmap.md)。
+
+## 个人 Skill
 
 | Skill | 用途 |
 | --- | --- |
-| [git-commit-conventions](skills/git-commit-conventions/SKILL.md) | 根据当前工作项目的暂存内容生成消息并提交；也支持只拟稿或校验。 |
-| [generate-drawio](skills/generate-drawio/SKILL.md) | 使用 diagram-design 和 draw.io MCP 制作可编辑图表；嵌入时适配当前站点。 |
-| [interview-answer-writer](skills/interview-answer-writer/SKILL.md) | 将草稿整理为有依据的中文面试口述稿，或修订指定问答。 |
+| [git-commit-conventions](skills/git-commit-conventions/SKILL.md) | 根据目标仓库的暂存内容生成消息并提交，也支持只拟稿或校验 |
+| [generate-drawio](skills/generate-drawio/SKILL.md) | 使用 diagram-design 和 draw.io MCP 制作可编辑图表 |
+| [interview-answer-writer](skills/interview-answer-writer/SKILL.md) | 整理中文面试口述稿或修订指定问答 |
 
-在已加载提交规范 skill 的项目中，`$git-commit-conventions` 默认提交已有暂存内容；`$git-commit-conventions 只给 msg` 或「给个 msg，我自己提交」只返回消息。操作的是当前工作项目，不是这个集合仓库。
+在加载了提交规范的项目中，`$git-commit-conventions` 默认提交已有暂存内容，`$git-commit-conventions 只给 msg` 只拟稿。提交信息技能借鉴了 [Ant Design 的 commit-msg](https://github.com/ant-design/ant-design/blob/master/.agents/skills/commit-msg/SKILL.md)。
 
-新增技能时，在 `skills/<skill-name>/` 下添加独立的 `SKILL.md`，并把入口加入上表。技能自己的参考资料跟随其目录保存，便于单独分发和更新。
-
-## 设计参考
-
-提交信息技能借鉴了 [Ant Design 的 commit-msg](https://github.com/ant-design/ant-design/blob/master/.agents/skills/commit-msg/SKILL.md)：从暂存补丁提炼意图，并参考目标仓库的历史风格。这里保留可选的列表正文，不限定为单行提交。
+在 `skills/<name>/SKILL.md` 中声明与目录同名的 `name`，将参考资料放在同目录下，再执行 `pnpm run sync`。修改已链接的规则或技能正文无需重新复制文件。客户端可能需要开启新会话才能重新加载。

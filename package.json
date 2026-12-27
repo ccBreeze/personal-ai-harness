@@ -1,0 +1,17 @@
+{
+  "name": "personal-ai-harness",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/harness.mjs setup",
+    "sync": "node scripts/harness.mjs sync",
+    "doctor": "node scripts/harness.mjs doctor",
+    "uninstall": "node scripts/harness.mjs uninstall"
+  },
+  "dependencies": {
+    "smol-toml": "1.9.1"
+  }
+}
