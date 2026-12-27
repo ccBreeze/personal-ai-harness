@@ -12,3 +12,10 @@
 - 涉及异步、并发、上下文传递和资源释放时，优先保证正确性。
 - 按实际需要引入依赖和抽象层，避免为了形式上的架构整洁增加复杂度。
 - 完成后简要说明主要改动、验证结果及已知风险；仅在用户要求或适合直接复制时输出完整代码。
+
+## 个人 AI Harness
+
+- 用户要求维护个人全局规则、个人 Skill 或 MCP、Plugin 清单时，在 personal-ai-harness 仓库中操作。项目专属规则留在对应项目的 AGENTS.md，凭证和本机私有配置不写入仓库。
+- 通过当前工具的全局规则软链接定位仓库。Codex 使用 `$CODEX_HOME/AGENTS.md`（未设置时为 `~/.codex/AGENTS.md`），Antigravity 使用 `~/.gemini/GEMINI.md`。用 realpath 解析入口，确认目标是仓库下的 `rules/global.md`，并核对根目录的 package.json 中 name 为 `personal-ai-harness`。无法确认时先核实位置，不猜测本机路径。
+- 修改全局规则时直接编辑仓库中的 `rules/global.md`，保留软链接入口。
+- 新增或移除个人 Skill 后，在仓库根目录执行 `pnpm run sync`。完成 Harness 变更后执行 `pnpm run doctor` 验证环境。

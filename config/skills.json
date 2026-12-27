@@ -1,44 +1,28 @@
 [
   {
-    "source": "https://open.feishu.cn/lark-cli/skills/regular",
+    "source": "https://github.com/larksuite/cli",
+    "version": "latest",
+    "install": "all",
     "requires": [
       "lark-cli"
-    ],
-    "names": [
-      "lark-approval",
-      "lark-apps",
-      "lark-attendance",
-      "lark-base",
-      "lark-calendar",
-      "lark-contact",
-      "lark-doc",
-      "lark-drive",
-      "lark-event",
-      "lark-im",
-      "lark-mail",
-      "lark-markdown",
-      "lark-meeting",
-      "lark-minutes",
-      "lark-note",
-      "lark-okr",
-      "lark-openapi-explorer",
-      "lark-shared",
-      "lark-sheets",
-      "lark-skill-maker",
-      "lark-slides",
-      "lark-task",
-      "lark-vc",
-      "lark-vc-agent",
-      "lark-whiteboard",
-      "lark-wiki",
-      "lark-workflow-meeting-summary",
-      "lark-workflow-standup-report"
     ]
   },
   {
-    "source": "local",
+    "source": "https://github.com/multica-ai/andrej-karpathy-skills",
+    "path": "skills/karpathy-guidelines",
+    "version": "latest",
     "names": [
       "karpathy-guidelines"
+    ]
+  },
+  {
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "version": "latest",
+    "requires": [
+      "python3"
+    ],
+    "names": [
+      "ui-ux-pro-max"
     ]
   }
 ]

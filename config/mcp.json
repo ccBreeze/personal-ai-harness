@@ -1,8 +1,37 @@
 {
-  "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"] },
-  "drawio": { "command": "npx", "args": ["@next-ai-drawio/mcp-server@latest"] },
-  "tencent-docs": { "localOnly": true, "enabled": false },
-  "instabox": { "localOnly": true, "enabled": false },
-  "cloudflare-api": { "localOnly": true, "enabled": false },
-  "jenkins": { "localOnly": true, "enabled": false }
+  "chrome-devtools": {
+    "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "transport": "stdio",
+    "enabled": false,
+    "command": "npx",
+    "args": ["-y", "chrome-devtools-mcp@latest"]
+  },
+  "drawio": {
+    "source": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "transport": "stdio",
+    "enabled": false,
+    "command": "npx",
+    "args": ["@next-ai-drawio/mcp-server@latest"]
+  },
+  "tencent-docs": {
+    "source": "https://developer.cloud.tencent.com/mcp/server/11803",
+    "transport": "http",
+    "enabled": false,
+    "url": "https://docs.qq.com/openapi/mcp",
+    "authHeader": "Authorization"
+  },
+  "cloudflare-api": {
+    "source": "https://github.com/cloudflare/mcp",
+    "transport": "http",
+    "enabled": false,
+    "url": "https://mcp.cloudflare.com/mcp"
+  },
+  "jenkins": {
+    "source": "https://plugins.jenkins.io/mcp-server/",
+    "transport": "http",
+    "enabled": false,
+    "urlTemplate": "https://<jenkins-host>/mcp-server/mcp",
+    "authHeader": "Authorization",
+    "authScheme": "Basic"
+  }
 }

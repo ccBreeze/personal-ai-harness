@@ -51,6 +51,24 @@ function addSkill(links, name, source, optional = false) {
   links.set(dest, source)
 }
 
+function skillNames(group) {
+  if (group.install !== 'all') return group.names
+  if (group.source !== 'https://github.com/larksuite/cli') throw new Error('未支持的技能集合 ' + group.source)
+  // 读取官方更新器的离线清单，随 CLI 升级，不依赖固定的技能数量。
+  const path = join(home, '.lark-cli/skills-state.json')
+  if (!fs.existsSync(path)) {
+    warn('缺少飞书技能安装记录，请按安装文档同步官方技能')
+    return []
+  }
+  const { official_skills: names, layout } = JSON.parse(read(path))
+  if (layout !== 'separate' || !Array.isArray(names) || !names.length ||
+      !names.every(name => typeof name === 'string' && /^lark-[a-z0-9-]+$/.test(name))) {
+    throw new Error('请核对飞书技能清单及 separate 布局')
+  }
+  verbose('飞书官方技能 ' + names.length)
+  return names
+}
+
 function targets(previous) {
   const links = new Map()
   const rules = join(root, 'rules/global.md')
@@ -68,7 +86,7 @@ function targets(previous) {
   const seen = new Set()
   for (const group of load('skills')) {
     for (const cmd of group.requires ?? []) checkCommand(cmd)
-    for (const name of group.names) {
+    for (const name of skillNames(group)) {
       const dest = join(skillDir, name)
       if (seen.has(name) || links.has(dest)) throw new Error('技能重名 ' + name)
       seen.add(name)
