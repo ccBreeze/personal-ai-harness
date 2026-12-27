@@ -16,6 +16,17 @@
     ]
   },
   {
+    "source": "https://github.com/GoogleChrome/modern-web-guidance",
+    "path": "skills/modern-web-guidance",
+    "version": "latest",
+    "requires": [
+      "pnpx"
+    ],
+    "names": [
+      "modern-web-guidance"
+    ]
+  },
+  {
     "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "version": "latest",
     "requires": [

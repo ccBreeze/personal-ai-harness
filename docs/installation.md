@@ -19,6 +19,7 @@
 | 工具 | 安装来源与操作 |
 | --- | --- |
 | Karpathy Guidelines | 从 [上游仓库](https://github.com/multica-ai/andrej-karpathy-skills) 取清单指定的子目录，完整放入 `~/.personal-ai-harness/sources/karpathy-guidelines/`，再运行 sync 建立链接。不要覆盖全局规则文件。 |
+| Modern Web Guidance | 从 [上游仓库](https://github.com/GoogleChrome/modern-web-guidance) 取清单指定的完整子目录（含 `guides/`），放入 `~/.personal-ai-harness/sources/modern-web-guidance/`，再运行 sync 建立链接。使用 Node.js 22+ 和 pnpm 自带的 `pnpx`，执行 `pnpx modern-web-guidance@latest search "confirmation modal dialog"` 验证检索。 |
 | UI/UX Pro Max | 按 [上游安装说明](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 使用最新版 CLI，执行 `uipro init --ai universal --global`。检查 `~/.agents/skills/ui-ux-pro-max/` 下的 SKILL.md、data、scripts/search.py 和 Python 3。 |
 | 飞书 | 按 [官方仓库](https://github.com/larksuite/cli) 安装最新 CLI 和完整技能集合。首次安装参考 `npx @larksuite/cli@latest install`，选择全局分开安装。升级执行 `lark-cli update --skills-layout separate`。账号授权单独完成。 |
 | MCP | 按下方步骤登记服务。需要核对安装说明时使用 [清单](../config/mcp.json) 中各项的 `source`。 |
