@@ -15,7 +15,7 @@ description: 按目标仓库约定为暂存改动生成 commit message；单独�
 
 ## 2. 写提交信息
 
-标题格式：`<type>(<scope>): <subject>`。标题能说清的改动不加正文。
+标题可用 `<type>: <subject>` 或 `<type>(<scope>): <subject>`。标题能说清的改动不加正文。
 
 ### Type：这次为什么提交？
 
@@ -36,17 +36,15 @@ description: 按目标仓库约定为暂存改动生成 commit message；单独�
 
 产品中的 AI 功能或由 AI 编写的业务代码，仍按实际性质选 `feat`、`fix` 等。
 
-### Scope：改的是哪个模块？
+### Scope：需要标明改动归属吗？
 
-scope 标明改动归属，不给根级事项加 `repo/` 前缀。涉及 Agent 协作约定或 skill 时，按实际改动区分：
+是否写 scope、如何命名，先看目标仓库的约定。项目允许自由选择时，参考近期同类提交。写出模块名能帮助读者定位改动时就加，标题已经说清归属时可以省略。
 
-- 只改仓库根目录的 `AGENTS.md`：保留文件名的大小写和扩展名，写 `agent(AGENTS.md)`。
-- 只改一个 skill：即使同时改了入口和参考文档，也写 `agent(skills/<skill-name>)`，例如 `agent(skills/git-commit-conventions)`。
-- 同一次迁移或整合涉及多个 skill：用单数 `agent(skill)`；互不相关的改动仍应拆分。
+决定写 scope 且项目没有命名约定时，可参考以下写法：
 
-应用或包的代码改动取能区分归属的最小模块。优先遵循目标仓库的 scope 约定。没有明确约定时，按 Git 记录的实际路径保留目录名或文件名的大小写，不统一转为小写。
-
-多个工作区读 [Monorepo scope](references/monorepo-scopes.md)，单个应用或包读 [单体仓库 scope](references/single-repo-scopes.md)。
+- 应用或包选能区分归属的最小模块，保留实际路径的大小写。按项目结构参考 [Monorepo scope](references/monorepo-scopes.md) 或 [单体仓库 scope](references/single-repo-scopes.md)。
+- 根目录的 `AGENTS.md` 可用 `agent(AGENTS.md)`，无需加 `repo/` 前缀。
+- 单个 skill 的入口和参考文档可共用 `agent(skills/<skill-name>)`，同一次迁移或整合涉及多个 skill 时可用 `agent(skill)`。
 
 ### Subject：具体改变了什么？
 
@@ -58,7 +56,7 @@ scope 标明改动归属，不给根级事项加 `repo/` 前缀。涉及 Agent �
 style(workspace): 执行 pnpm run lint:fix
 ```
 
-`workspace` 只是示例，要按实际范围选 scope。不要从 diff 反推命令；如果同时修改了规则、配置或业务逻辑，要写明实际改动。
+`workspace` 只是示例，省略 scope 时可写 `style: 执行 pnpm run lint:fix`。不要从 diff 反推命令；如果同时修改了规则、配置或业务逻辑，要写明实际改动。
 
 ### Body：标题没说完什么？（可选）
 
