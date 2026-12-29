@@ -4,5 +4,11 @@
     "source": "https://github.com/cathrynlavery/diagram-design.git",
     "version": "latest",
     "enabled": true
+  },
+  "ponytail": {
+    "marketplace": "ponytail",
+    "source": "https://github.com/DietrichGebert/ponytail.git",
+    "version": "latest",
+    "enabled": true
   }
 }

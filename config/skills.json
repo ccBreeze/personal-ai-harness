@@ -8,14 +8,6 @@
     ]
   },
   {
-    "source": "https://github.com/multica-ai/andrej-karpathy-skills",
-    "path": "skills/karpathy-guidelines",
-    "version": "latest",
-    "names": [
-      "karpathy-guidelines"
-    ]
-  },
-  {
     "source": "https://github.com/GoogleChrome/modern-web-guidance",
     "path": "skills/modern-web-guidance",
     "version": "latest",
