@@ -80,8 +80,9 @@ export function planConfig({ text, previous, uninstall, codex, warn, checkComman
     include('marketplaces', plugin.marketplace, { source_type: 'git', source: plugin.source })
     include('plugins', id, { enabled: plugin.enabled })
     const dir = join(codex, 'plugins/cache', plugin.marketplace, name)
+    const manifests = ['.codex-plugin/plugin.json', '.claude-plugin/plugin.json']
     const versions = existsSync(dir) ? readdirSync(dir).filter(v =>
-      existsSync(join(dir, v, '.codex-plugin/plugin.json'))) : []
+      manifests.some(file => existsSync(join(dir, v, file)))) : []
     const installed = plugin.version === 'latest' ? versions.length > 0 : versions.includes(plugin.version)
     if (plugin.enabled && !installed) {
       warn(id + ' 期望 ' + plugin.version + '，本机 ' + (versions.join(', ') || '未缓存'))

@@ -13,7 +13,9 @@ pnpm run setup
 pnpm run doctor --verbose
 ```
 
-换机时可直接告诉 AI：“按 [第三方安装说明](docs/installation.md#由-ai-补齐第三方工具) 和 config 清单补齐缺失项。登记清单中的 5 个 MCP，新增服务一律关闭，保留已有手动开关。缺少 Jenkins 实例地址时列为待补充。最后逐项核对并运行 doctor。”单独执行 setup 不会下载第三方 Skill 或插件。
+换机时可直接告诉 AI：“按 [第三方安装说明](docs/installation.md#由-ai-补齐第三方工具) 和 config 清单补齐缺失项。先核对[全局 CLI 清单](config/cli.json)中的 uv 和 GitHub Spec Kit，验证 `specify version`，不要初始化业务项目。登记清单中的 MCP，新增服务一律关闭，保留已有手动开关。缺少 Jenkins 实例地址时列为待补充。最后逐项核对并运行 doctor。”
+
+Codex 和 Gemini 可共用同一台电脑上的 `specify` 命令。单独执行 setup 不会下载第三方 CLI、Skill 或插件。
 
 | 命令 | 作用 |
 | --- | --- |

@@ -231,7 +231,13 @@ async function main() {
   if (!snapshot && action === 'sync') throw new Error('请先执行 pnpm run setup')
   const before = snapshot ? JSON.parse(snapshot) : { links: {} }
   if (snapshot && before.codex !== codex) throw new Error('CODEX_HOME 与安装时不同')
-  if (!uninstall) checkCommand('pnpm')
+  if (!uninstall) {
+    checkCommand('pnpm')
+    for (const [command, tool] of Object.entries(load('cli'))) {
+      for (const dependency of tool.requires ?? []) checkCommand(dependency)
+      checkCommand(command)
+    }
+  }
   if (doctor && !snapshot) warn('尚未执行 setup')
   const wanted = uninstall ? new Map() : targets(before.links)
   const next = { codex, links: planLinks(before.links, wanted) }

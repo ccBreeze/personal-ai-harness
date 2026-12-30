@@ -10,5 +10,11 @@
     "source": "https://github.com/DietrichGebert/ponytail.git",
     "version": "latest",
     "enabled": true
+  },
+  "mattpocock-skills": {
+    "marketplace": "mattpocock",
+    "source": "https://github.com/mattpocock/skills.git",
+    "version": "latest",
+    "enabled": true
   }
 }

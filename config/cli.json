@@ -1,0 +1,9 @@
+{
+  "specify": {
+    "name": "GitHub Spec Kit",
+    "source": "https://github.com/github/spec-kit",
+    "requires": ["uv"],
+    "install": "uv tool install specify-cli",
+    "verify": "specify version"
+  }
+}

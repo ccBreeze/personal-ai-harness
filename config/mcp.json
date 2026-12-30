@@ -6,6 +6,13 @@
     "command": "npx",
     "args": ["-y", "chrome-devtools-mcp@latest"]
   },
+  "codegraph": {
+    "source": "https://github.com/colbymchenry/codegraph",
+    "transport": "stdio",
+    "enabled": false,
+    "command": "codegraph",
+    "args": ["serve", "--mcp"]
+  },
   "drawio": {
     "source": "https://github.com/DayuanJiang/next-ai-draw-io",
     "transport": "stdio",

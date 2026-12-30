@@ -24,6 +24,10 @@
 | MCP | 按下方步骤登记服务。需要核对安装说明时使用 [清单](../config/mcp.json) 中各项的 `source`。 |
 | diagram-design | 按 [插件上游](https://github.com/cathrynlavery/diagram-design) 核对市场。缺少市场时执行 `codex plugin marketplace add cathrynlavery/diagram-design`，缺少插件时执行 `codex plugin add diagram-design@diagram-design`。 |
 | Ponytail | 按[上游安装说明](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#codex)安装完整插件。缺少市场时执行 `codex plugin marketplace add DietrichGebert/ponytail`，缺少插件时执行 `codex plugin add ponytail@ponytail`。无需单独安装同名 Skill。 |
+| Matt Pocock Skills | 执行 `codex plugin marketplace add mattpocock/skills` 和 `codex plugin add mattpocock-skills@mattpocock` 安装[完整插件](https://github.com/mattpocock/skills)。已有市场或插件时跳过对应步骤。用 `codex plugin list -m mattpocock --json` 核对安装及启用状态。 |
+| GitHub Spec Kit | 无论使用 Codex 还是 Gemini，都要核对[全局 CLI 清单](../config/cli.json)。缺少 uv 时先[安装 uv](https://docs.astral.sh/uv/getting-started/installation/)（macOS 可用 `brew install uv`）。缺少 `specify` 时先用 `uv tool list` 检查是否已安装。未安装时执行 `uv tool install specify-cli`，已安装但命令不可用时检查 `uv tool dir --bin` 对应目录是否在 PATH 中。最后运行 `specify version` 确认是 GitHub Spec Kit。 |
+
+换机只恢复全局工具，项目初始化由使用者单独执行。需要接入新项目时，在目标仓库选择对应客户端，例如 Codex 用 `specify init --here --integration codex`，Gemini CLI 用 `specify init --here --integration gemini`。仅切换模型无需重新初始化。
 
 Ponytail 的自动加载依赖生命周期 Hooks。确认非交互式环境能执行 `node`，在 Codex CLI 的 `/hooks` 中审查并信任 Ponytail 的 Hooks。使用桌面端时重启应用，新开会话确认模式提示。Harness 的 doctor 不检查 Hook 信任状态。
 
@@ -35,7 +39,9 @@ Ponytail 的自动加载依赖生命周期 Hooks。确认非交互式环境能�
 
 ### MCP 的安装和开关
 
-1. 新增服务一律设置 `enabled = false`。脚本登记 Chrome DevTools、draw.io、腾讯文档和 Cloudflare API。前两者使用 stdio，启用时通过 npx 启动，可能下载依赖。后两者使用 HTTP。清单中的来源、传输类型及认证提示不会写进 Codex 的 TOML。
+用 `pnpm add -g @colbymchenry/codegraph` 全局安装 CodeGraph。确保 Codex 的 PATH 能找到 pnpm 全局命令和 Node.js。Harness 负责登记 MCP，无需重复运行 `codegraph install`。在需要索引的项目根目录执行一次 `codegraph init --local-only`。
+
+1. 新增服务一律设置 `enabled = false`。Chrome DevTools 和 draw.io 通过 npx 启动，可能下载依赖。CodeGraph 通过本地命令启动。三者均使用 stdio。腾讯文档和 Cloudflare API 使用 HTTP。清单中的来源、传输类型及认证提示不会写进 Codex 的 TOML。
 2. Jenkins 的地址由用户提供。AI 在受管区块外补充 `[mcp_servers.jenkins]`、实际 `url` 和 `enabled = false`。不能确定地址时报告缺项，不写入模板地址。
 3. 按清单的认证提示在本机配置凭证，需自定义认证或审批字段时将整项作为独立本机配置，避免把密钥写入仓库或受管区块。可在首次 setup 之前配置。已受管的服务需要改为独立配置时，先预览并执行卸载，添加本机条目后重新 setup。
 4. 在 Codex 的「插件 → MCP」中按需手动打开或关闭。用 `codex mcp list` 核对登记及开关。切换之后 setup、sync 和 doctor 均尊重已有选择。默认值只影响新条目。其他 IDE 由 AI 按各自的配置格式登记，无法设置禁用状态时先告知用户，不主动启动服务。
@@ -44,6 +50,7 @@ Ponytail 的自动加载依赖生命周期 Hooks。确认非交互式环境能�
 
 - 移动仓库或切换分支后，在目标仓库运行 `pnpm run sync --dry-run`，确认后运行 `pnpm run sync`。同一用户只使用一份活动副本。保持安装时的 HOME、CODEX_HOME 不变。
 - `doctor` 对缺失的来源、命令、受管入口、同名差异或未缓存的插件返回非零状态。检查是离线的，不验证登录、远程服务、客户端实际加载效果或模型行为。
+- [全局 CLI 清单](../config/cli.json)以命令名为键。脚本只检查命令及其 `requires` 依赖在 PATH 中是否可执行。安装和版本验证由 AI 按清单中的 `install` 和 `verify` 执行。
 - [技能清单](../config/skills.json) 中的第三方技能优先复用已有安装。也可将完整技能目录放在 `~/.personal-ai-harness/sources/<name>/`，再同步。
 - [插件清单](../config/plugins.json) 定义市场、启用状态和版本策略。`latest` 由 AI 安装时查询上游，doctor 只确认有可用的本地缓存。脚本不代替客户端下载安装第三方代码。
 - 同名本机配置优先。受管区块允许通过 IDE 修改 MCP 开关，其他设置差异由 doctor 提示。不要在受管区块内添加密钥或修改启动参数。
